@@ -37,10 +37,10 @@ public class Products {
 
     private long version;
 
-    @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @ManyToMany(fetch = FetchType.LAZY, cascade = { CascadeType.PERSIST, CascadeType.MERGE })
     @JoinTable(name = "products_ingredients", joinColumns = {
-        @JoinColumn(name = "cod_product")}, inverseJoinColumns = {
-        @JoinColumn(name = "cod_ingredient")})
+            @JoinColumn(name = "cod_product") }, inverseJoinColumns = {
+                    @JoinColumn(name = "cod_ingredient") })
     private Set<Ingredient> ingredientsList = new HashSet<>();
 
     @JsonIgnore
@@ -50,7 +50,8 @@ public class Products {
     public Products() {
     }
 
-    public Products(String name, String description, double price, double cost, String notes, long version, String type, Set<OrderDetail> product_order) {
+    public Products(String name, String description, double price, double cost, String notes, long version, String type,
+            Set<OrderDetail> product_order) {
         this.name = name;
         this.description = description;
         this.price = price;
@@ -121,13 +122,15 @@ public class Products {
         this.ingredientsList = ingredientsList;
     }
 
-    /*  public Set<OrderProduct> getProduct_order() {
-        return this.product_order;
-    }
-
-    public void setProduct_order(Set<OrderProduct> product_order) {
-        this.product_order = product_order;
-    }*/
+    /*
+     * public Set<OrderProduct> getProduct_order() {
+     * return this.product_order;
+     * }
+     * 
+     * public void setProduct_order(Set<OrderProduct> product_order) {
+     * this.product_order = product_order;
+     * }
+     */
     public String getType() {
         return this.type;
     }
