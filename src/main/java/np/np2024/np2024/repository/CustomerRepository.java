@@ -11,5 +11,6 @@ import np.np2024.np2024.models.Customer;
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
 
     Optional<Customer> findByShortName(String name);
+    boolean existsByTelephoneNumber(String telephoneNumber);
 
 }

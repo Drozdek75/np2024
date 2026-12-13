@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -23,7 +24,7 @@ public class IngredientType {
     private String note;
 
     @JsonIgnore
-    @OneToMany(mappedBy = "ingredientType")
+    @OneToMany(mappedBy = "ingredientType", cascade = CascadeType.PERSIST, orphanRemoval = false)
     private List<Ingredient> listIngredients = new ArrayList<>();
 
     public IngredientType() {

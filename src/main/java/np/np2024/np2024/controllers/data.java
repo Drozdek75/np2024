@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -54,7 +55,7 @@ public class data {
 
     @DeleteMapping("/removeType")
     @CrossOrigin(origins = "*", allowedHeaders = "*")
-    public ResponseEntity<Integer> removeType(@RequestBody massiveID ids) {
+    public Object removeType(@RequestBody massiveID ids) {
 
         List<IngredientType> deleteList = new ArrayList<>();
         ids.getIds().forEach((id) -> {
@@ -63,14 +64,19 @@ public class data {
                 deleteList.add(ing.get());
             }
         });
+
         typeRepo.deleteAll(deleteList);
+
         return ResponseEntity.ok().body(Integer.valueOf(deleteList.size()));
     }
 
+    
+
     @DeleteMapping("/removeIngredientById/{id}")
-    public ResponseEntity<Long> removeIngredientById(@PathVariable long id) {        
+    public ResponseEntity<Long> removeIngredientById(@PathVariable long id) {
+
         ingredientRepo.findById(id).ifPresentOrElse((ingredient) -> {
-           ingredientRepo.delete(ingredient);
+            ingredientRepo.delete(ingredient);
         }, () -> {
             ResponseEntity.badRequest().body(-1);
         });
@@ -79,11 +85,10 @@ public class data {
 
     }
 
-
     @GetMapping("/getAllIngredient")
     @CrossOrigin(origins = "*", allowedHeaders = "*")
     public ResponseEntity<List<Ingredient>> getAllIngredient() {
-        List<Ingredient> ingredientList = ingredientRepo.findAll();       
+        List<Ingredient> ingredientList = ingredientRepo.findAll();
         return ResponseEntity.ok().body(ingredientList);
     }
 
@@ -93,8 +98,6 @@ public class data {
         Ingredient ret = ingredientRepo.save(ingredient);
         return ResponseEntity.ok().body(ret);
     }
-
-   
 
     @GetMapping("/halo")
     public String halo() {

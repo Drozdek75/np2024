@@ -52,7 +52,7 @@ public class Ingredient {
         @JoinColumn(name = "cod_nutritional_values")})
     private Set<NutritionalValues> nutritionalValuesList = new HashSet<>();
 
-    @ManyToOne
+    @ManyToOne()
     @JoinColumn(name = "ingredientTypeID")
     private IngredientType ingredientType;
 

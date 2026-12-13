@@ -13,6 +13,7 @@ import np.np2024.np2024.repository.IngredientTypeRepository;
 import np.np2024.np2024.repository.IngredientsRepository;
 import np.np2024.np2024.repository.ProductsRepository;
 import np.np2024.np2024.repository.orderRepository;
+import np.np2024.np2024.services.customer.customerService;
 
 import java.util.ArrayList;
 import java.util.GregorianCalendar;
@@ -48,6 +49,9 @@ public class env {
 
     @Autowired
     private orderRepository orderRepo;
+
+    @Autowired
+    private customerService customerServ;
 
     @Autowired
     private IngredientTypeRepository ingredient_type_repo;
@@ -179,10 +183,17 @@ public class env {
 
     }
 
+    @PostMapping("/addNewCustomer")
+    @CrossOrigin(origins = "*", allowedHeaders = "*")
+    public ResponseEntity<Customer> addNewCustomer(@RequestBody() Customer customer) {
+        Customer newCustomer = customerServ.createNewCustomer(customer);
+        return ResponseEntity.status(HttpStatus.CREATED).body(newCustomer);
+    }
+    
+
     @GetMapping("/addNewCustomerAlias/{alias}")
     @CrossOrigin(origins = "*", allowedHeaders = "*")
-    public void addNewCustomerAlias(@PathVariable String alias
-    ) {
+    public void addNewCustomerAlias(@PathVariable String alias) {
 
         Customer customer = new Customer(alias);
         custonerRepo.save(customer);

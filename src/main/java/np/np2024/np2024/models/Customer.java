@@ -1,6 +1,6 @@
 package np.np2024.np2024.models;
 
-import jakarta.persistence.CascadeType;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -31,6 +31,20 @@ public class Customer {
 
     public String note;
 
+    public String doorbellName;
+
+    private String staircaseAndFloor;
+
+    private String logisticNote;
+
+    private String allerg;
+
+    private String internalNote;
+
+
+
+
+
     @OneToOne()
     @JoinColumn(name = "order_id", referencedColumnName = "id")
     private Orders order;
@@ -42,17 +56,24 @@ public class Customer {
         this.shortName = shortName;
     }
 
-    public Customer(String first_name, String last_name, String short_name, String telephone_number, String address,
-            String cf, String piva, String note) {
-        this.firstName = first_name;
-        this.lastName = last_name;
-        this.shortName = short_name;
-        this.telephoneNumber = telephone_number;
+    public Customer(String firstName, String lastName, String shortName, String telephoneNumber, String address, String cf, String piva, String note, String doorbellName, String staircaseAndFloor, String logisticNote, String allerg, String internalNote, Orders order) {      
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.shortName = shortName;
+        this.telephoneNumber = telephoneNumber;
         this.address = address;
         this.cf = cf;
         this.piva = piva;
         this.note = note;
+        this.doorbellName = doorbellName;
+        this.staircaseAndFloor = staircaseAndFloor;
+        this.logisticNote = logisticNote;
+        this.allerg = allerg;
+        this.internalNote = internalNote;
+        this.order = order;
     }
+
+   
 
     public Long getId() {
         return this.id;
@@ -121,5 +142,90 @@ public class Customer {
     public void setNote(String note) {
         this.note = note;
     }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getFirstName() {
+        return this.firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return this.lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getShortName() {
+        return this.shortName;
+    }
+
+    public void setShortName(String shortName) {
+        this.shortName = shortName;
+    }
+
+    public String getTelephoneNumber() {
+        return this.telephoneNumber;
+    }
+
+    public void setTelephoneNumber(String telephoneNumber) {
+        this.telephoneNumber = telephoneNumber;
+    }
+
+    public String getDoorbellName() {
+        return this.doorbellName;
+    }
+
+    public void setDoorbellName(String doorbellName) {
+        this.doorbellName = doorbellName;
+    }
+
+    public String getStaircaseAndFloor() {
+        return this.staircaseAndFloor;
+    }
+
+    public void setStaircaseAndFloor(String staircaseAndFloor) {
+        this.staircaseAndFloor = staircaseAndFloor;
+    }
+
+    public String getLogisticNote() {
+        return this.logisticNote;
+    }
+
+    public void setLogisticNote(String logisticNote) {
+        this.logisticNote = logisticNote;
+    }
+
+    public String getAllerg() {
+        return this.allerg;
+    }
+
+    public void setAllerg(String allerg) {
+        this.allerg = allerg;
+    }
+
+    public String getInternalNote() {
+        return this.internalNote;
+    }
+
+    public void setInternalNote(String internalNote) {
+        this.internalNote = internalNote;
+    }
+
+    public Orders getOrder() {
+        return this.order;
+    }
+
+    public void setOrder(Orders order) {
+        this.order = order;
+    }
+
 
 }

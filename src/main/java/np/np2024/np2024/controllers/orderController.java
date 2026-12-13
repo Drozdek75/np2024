@@ -59,7 +59,8 @@ public class orderController {
 
         order.getOrderDet().forEach((orderDetail) -> {
             orderDetail.getOdd().forEach((detailFF) -> {
-                System.out.println("" + detailFF.getIngredient().getName() + " type: " + (detailFF.getType() == 1 ? "+" : "-"));
+                System.out.println(
+                        "" + detailFF.getIngredient().getName() + " type: " + (detailFF.getType() == 1 ? "+" : "-"));
             });
         });
 
@@ -87,68 +88,77 @@ public class orderController {
 
         List<OrderDetail> orderDetList = new ArrayList<>();
 
-        /*  order.getOrderDet().forEach((orderDetail) -> {
-            orderDetail.getOdd().forEach((detailFF) -> {
-                orderFFRepo.save(detailFF);
-            });
-        });  */
- /*  Orders ord = new Orders();
-        ord.setCreation_time(new GregorianCalendar().getTimeInMillis());
-        ord.setOrder_time(order1.getOrder_time());
-        ord.setCustomer(order1.getCustomer());*/
+        /*
+         * order.getOrderDet().forEach((orderDetail) -> {
+         * orderDetail.getOdd().forEach((detailFF) -> {
+         * orderFFRepo.save(detailFF);
+         * });
+         * });
+         */
+        /*
+         * Orders ord = new Orders();
+         * ord.setCreation_time(new GregorianCalendar().getTimeInMillis());
+         * ord.setOrder_time(order1.getOrder_time());
+         * ord.setCustomer(order1.getCustomer());
+         */
 
- /*  List<OrderDetail> orderDet_list = order.getOrderDet();
+        /*
+         * List<OrderDetail> orderDet_list = order.getOrderDet();
+         * 
+         * orderDet_list.forEach((orderDetail) -> {
+         * orderDetailRepo.save(orderDetail);
+         * 
+         * });
+         */
+        // Customer costumer = customerRepo.findByShortName("BORTOLATO").get();
 
-        orderDet_list.forEach((orderDetail) -> {
-            orderDetailRepo.save(orderDetail);
-
-        });*/
-        //Customer costumer = customerRepo.findByShortName("BORTOLATO").get();
-
-        /*  Orders order = new Orders();
-        order.setCreation_time(new GregorianCalendar().getTimeInMillis());
-        order.setOrder_time(order1.getOrder_time());
-        order.setCustomer(order1.getCustomer());*/
-        //enityManager.getTransaction().begin();
+        /*
+         * Orders order = new Orders();
+         * order.setCreation_time(new GregorianCalendar().getTimeInMillis());
+         * order.setOrder_time(order1.getOrder_time());
+         * order.setCustomer(order1.getCustomer());
+         */
+        // enityManager.getTransaction().begin();
         // orderRepo.save(order1);
-        //enityManager.getTransaction().commit();
-        /* OrderDetail det = new OrderDetail();
-        det.setName(costumer.getShort_name());
-        det.setPrgressivo(4547542422l);
-        det.setPrice(256.32);
-        det.setQt(7);
-        det.setTotale(54545.2);
-        det.setCodProduct(productRepo.findById(5l).get());
-
-        List<orderDetailFF> lst = new ArrayList<>();
-
-        orderDetailFF ff1 = new orderDetailFF(1, ingredientRepo.findById(7l).get());
-        orderFFRepo.save(ff1);
-        lst.add(ff1);
-        orderDetailFF ff2 = new orderDetailFF(-1, ingredientRepo.findById(2l).get());
-        orderFFRepo.save(ff2);
-        lst.add(ff2);
-        orderDetailFF ff3 = new orderDetailFF(1, ingredientRepo.findById(22l).get());
-        orderFFRepo.save(ff3);
-        lst.add(ff3);
-
-        det.setOdd(lst);
-
-        orderDetailRepo.save(det);
-
-        OrderDetail det2 = new OrderDetail();
-        det2.setName(costumer.getShort_name());
-        det2.setPrgressivo(4547542422l);
-        det2.setPrice(256.32);
-        det2.setQt(7);
-        det2.setTotale(54545.2);
-        det2.setCodProduct(productRepo.findById(8l).get());
-
-        orderDetailRepo.save(det2);
-
-        orderDetList.add(det);
-        orderDetList.add(det2);
-        order.setOrderDet(orderDetList);
+        // enityManager.getTransaction().commit();
+        /*
+         * OrderDetail det = new OrderDetail();
+         * det.setName(costumer.getShort_name());
+         * det.setPrgressivo(4547542422l);
+         * det.setPrice(256.32);
+         * det.setQt(7);
+         * det.setTotale(54545.2);
+         * det.setCodProduct(productRepo.findById(5l).get());
+         * 
+         * List<orderDetailFF> lst = new ArrayList<>();
+         * 
+         * orderDetailFF ff1 = new orderDetailFF(1, ingredientRepo.findById(7l).get());
+         * orderFFRepo.save(ff1);
+         * lst.add(ff1);
+         * orderDetailFF ff2 = new orderDetailFF(-1, ingredientRepo.findById(2l).get());
+         * orderFFRepo.save(ff2);
+         * lst.add(ff2);
+         * orderDetailFF ff3 = new orderDetailFF(1, ingredientRepo.findById(22l).get());
+         * orderFFRepo.save(ff3);
+         * lst.add(ff3);
+         * 
+         * det.setOdd(lst);
+         * 
+         * orderDetailRepo.save(det);
+         * 
+         * OrderDetail det2 = new OrderDetail();
+         * det2.setName(costumer.getShort_name());
+         * det2.setPrgressivo(4547542422l);
+         * det2.setPrice(256.32);
+         * det2.setQt(7);
+         * det2.setTotale(54545.2);
+         * det2.setCodProduct(productRepo.findById(8l).get());
+         * 
+         * orderDetailRepo.save(det2);
+         * 
+         * orderDetList.add(det);
+         * orderDetList.add(det2);
+         * order.setOrderDet(orderDetList);
          */
         // System.out.println(order.getCustomer().getShort_name());
         orderRepo.save(order1);
